@@ -15,7 +15,7 @@
 ## 关于本清单
 
 关注 Agent 如何在任务与时间之间保留、复用和更新能力，不是开发 Agent 的入门教程。
-当前收录 34 篇论文（含综述、基准和明确标记的相关方法），最近一批来源核查：2026-10-29（此前条目核查于 2026-10-18、2026-10-24、2026-10-25）。
+当前收录 39 篇论文（含综述、基准和明确标记的相关方法），最近一批来源核查：2026-12-13（此前条目核查于 2026-10-18、2026-10-24、2026-10-25、2026-10-29）。
 这是人工维护的精选起点，不宣称全面覆盖，也没有复现这些论文的实验结果。
 Awesome 徽章表示采用这一清单风格，不代表被官方总目录收录或背书。
 
@@ -80,6 +80,7 @@ Awesome 徽章表示采用这一清单风格，不代表被官方总目录收录
 | [SkillWeaver: Web Agents can Self-Improve by Discovering and Honing Skills](https://arxiv.org/abs/2504.07079) | 2025 | No | Reusable web APIs | 通过练习网站交互合成可复用 API；应将迁移与鲁棒性评测同已练习网站上的表现区分。 |
 | [Learning from Research: Toward Lifelong Agent Harness Evolution](https://arxiv.org/abs/2609.40169) | 2026 | No — backbone fixed | Agent harness code | ScholarEvolve 利用研究文献指导工具调用、记忆与执行代码演化；需评估搜索成本和留出任务泛化，不能只看优化任务分数。 |
 | [Agent Workflow Memory](https://arxiv.org/abs/2409.07429) | 2024 | No — workflow memory updates | Reusable textual workflows | 从行动轨迹抽象出可复用流程，指导后续网页任务；须区分离线归纳与在线积累，并考虑成功判定器的错误。 |
+| [HarnessWeaver: Continual Self-Improvement through Task-Conditioned Harness Composition and Model Routing](https://arxiv.org/abs/2612.16328) | 2026 | No | Component pool / routing evidence | 按任务选择执行模型和组件，每轮结束后通过执行验证决定是否保留改动。应分开看首次遇到新任务和重复练习的收益。 |
 
 <a id="training"></a>
 
@@ -90,6 +91,7 @@ Awesome 徽章表示采用这一清单风格，不代表被官方总目录收录
 | [Learning While Acting: A Skill-Enhanced Test-Time Co-Evolution Framework for Online Lifelong Learning Agents](https://arxiv.org/abs/2606.04815) | 2026 | Yes — RL / online policy updates | Skills / policy parameters | LifeSkill 结合验证器指导的技能学习与在线参数内化；成本应包含验证器和训练，而不只是推理 Token。 |
 | [Towards Practical Tool Usage for Continually Learning LLMs](https://arxiv.org/abs/2404.09339) | 2024 | Yes — continual fine-tuning | Tool-use model parameters / replay data | 通过合成任务和组合 NLP 任务研究工具模型持续学习，包含经验回放基线；并非任意真实 API 演化的完整基准。 |
 | [Harness-Model Collaboration for Long-Horizon Continual Learning](https://arxiv.org/abs/2610.34724) | 2026 | Yes — LoRA / behavioral cloning | Experience cards / adapter / replay trajectories | HaMo 将可检索策略与经验条件训练、回放结合；成本需包含专家轨迹和参数适应，迁移结论应限定于已评测的网页任务设置。 |
+| [Sleep-Time Training: From Deployment Experience to Persistent Agent Improvement](https://arxiv.org/abs/2611.39784) | 2026 | Yes — supervised fine-tuning / RL | Policy parameters | 在会话间重建经环境验证的示范，再将出错轨迹与修正轨迹配对训练。迁移到新场景前，需确认环境能否验证示范。 |
 
 <a id="evaluation"></a>
 
@@ -104,6 +106,8 @@ Awesome 徽章表示采用这一清单风格，不代表被官方总目录收录
 | [Continual Learning Bench: Evaluating Frontier AI Systems in Real-World Stateful Environments](https://arxiv.org/abs/2606.05661) | 2026 | N/A | Stateful evaluation / gain metric | 在六类领域中评估连续经验收益，用增益指标区分学习与初始能力；比较时应匹配预算及状态保留规则。 |
 | [SkillLearnBench: Benchmarking Continual Learning Methods for Agent Skill Generation on Real-World Tasks](https://arxiv.org/abs/2604.20087) | 2026 | N/A | Skill-learning evaluation | 从技能质量、执行轨迹与任务结果评估 20 个任务；需区分外部反馈与自反馈，不能假设收益适用于所有任务。 |
 | [Continual Learning Exam: Benchmarking Long-Horizon RSI and Experiential Learning in LLM Agents](https://arxiv.org/abs/2610.33956) | 2026 | N/A — evaluated models fixed | Five-level task ladders / persistent harness state | CLE 在连续职业任务中评估外部状态积累；须区分跨任务复用与反馈辅助重试，并考虑通关解锁机制及自动评分的影响。 |
+| [DejaVuBench: Do Agents Learn from Experience over Ultra-Long Horizons?](https://arxiv.org/abs/2612.10884) | 2026 | N/A | Long task streams / repeated attempts | 对比相关任务间的经验迁移和同一任务上的多次尝试。实验中，外部记忆降低了探索成本，却未能稳定提高成功率。 |
+| [Δτ-Bench: Pushing Agents Toward a Moving Capability](https://arxiv.org/abs/2610.34238) | 2026 | N/A | Evolving tool ecosystem | 测试工具下线或出现更高效替代方案后，智能体能否更新操作流程。六个模拟阶段都保留了完成任务的路径，未覆盖工具故障导致任务无解的情况。 |
 
 <a id="safety"></a>
 
@@ -117,6 +121,7 @@ Awesome 徽章表示采用这一清单风格，不代表被官方总目录收录
 | [Memory Poisoning Attack and Defense on Memory Based LLM-Agents](https://arxiv.org/abs/2601.05504) | 2026 | N/A — security study | Memory trust / sanitization | 在不同记忆与检索条件下研究 EHR 智能体记忆投毒及防御；防御需要阈值校准，不构成通用安全保证。 |
 | [Do Self-Evolving Agents Forget? Capability Degradation and Preservation in Lifelong LLM Agent Adaptation](https://arxiv.org/abs/2605.09315) | 2026 | Varies by evolution channel | Workflows / skills / weights / memory | 研究工作流、技能、模型与记忆四类演化中的能力退化，提出 Capability-Preserving Evolution；应同时跟踪旧能力保持与新任务收益。 |
 | [Auditing Self-Evolution in Financial Agents: Capability Gains, Security Drift, and Execution-Interface Mismatch](https://arxiv.org/abs/2608.17684) | 2026 | N/A — security audit | Evolved skills / workflows / memories | 在模拟银行环境审计任务效用、注入暴露和未授权状态修改；结论依赖威胁模型及执行器兼容性，不能只看总成功率。 |
+| [Are Self-Evolving Agents Continual Learners?](https://arxiv.org/abs/2610.25858) | 2026 | No — frozen models | Prompts / memory / skills | 在四组持续变化的任务流上比较 ReasoningBank、GEPA 和 Meta-Harness。改写共享指令后，总分上升可能掩盖旧任务上的退步。 |
 
 <a id="related"></a>
 
