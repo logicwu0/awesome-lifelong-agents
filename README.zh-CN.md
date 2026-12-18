@@ -15,7 +15,7 @@
 ## 关于本清单
 
 关注 Agent 如何在任务与时间之间保留、复用和更新能力，不是开发 Agent 的入门教程。
-当前收录 39 篇论文（含综述、基准和明确标记的相关方法），最近一批来源核查：2026-12-13（此前条目核查于 2026-10-18、2026-10-24、2026-10-25、2026-10-29）。
+当前收录 45 篇论文（含综述、基准和明确标记的相关方法），最近一批来源核查：2026-12-18（此前条目核查于 2026-10-18、2026-10-24、2026-10-25、2026-10-29、2026-12-13）。
 这是人工维护的精选起点，不宣称全面覆盖，也没有复现这些论文的实验结果。
 Awesome 徽章表示采用这一清单风格，不代表被官方总目录收录或背书。
 
@@ -56,6 +56,8 @@ Awesome 徽章表示采用这一清单风格，不代表被官方总目录收录
 | [Reflexion: Language Agents with Verbal Reinforcement Learning](https://arxiv.org/abs/2303.11366) | 2023 | No | Reflective text | 利用反馈和情景记忆在多次尝试间改进；重复尝试本身不等于跨任务终身学习。 |
 | [CLIN: A Continually Learning Language Agent for Rapid Task Adaptation and Generalization](https://arxiv.org/abs/2310.10134) | 2023 | No | Causal textual memory | 在尝试后更新因果文本记忆，并测试 ScienceWorld 中跨任务与环境迁移；结论需结合其具体实验设置。 |
 | [LifeMem: Enabling Lifelong Experience Reuse for LLM Agents](https://arxiv.org/abs/2609.12655) | 2026 | No — memory updates | Workflow clusters / textual skills | 按工作流聚类轨迹并提取文本技能，用于跨环境经验检索；需关注任务顺序与轨迹采集成本，各任务收益并不一致。 |
+| [Remember Me, Refine Me: A Dynamic Procedural Memory Framework for Experience-Driven Agent Evolution](https://arxiv.org/abs/2512.10696) | 2025 | No — memory updates | Procedures / reuse statistics | [ReMe](https://github.com/agentscope-ai/ReMe) 从成败轨迹中提炼经验，按新任务改写，并清理反复召回却很少奏效的条目。清理是否准确取决于任务结果反馈是否可靠。 |
+| [REM: What to Store, When to Recall, What to Forget in Experience Memory for Coding Agents](https://arxiv.org/abs/2610.27377) | 2026 | No — context updates | Phase summaries / implementation records | REM 先给出分阶段摘要，验证失败时才展示一次以往的修改细节。移除的是上下文中的细节，不是存档；实验限于代码仓库缺陷修复。 |
 
 <a id="memory"></a>
 
@@ -69,6 +71,8 @@ Awesome 徽章表示采用这一清单风格，不代表被官方总目录收录
 | [Scaling Teams or Scaling Time? Memory Enabled Lifelong Learning in LLM Multi-Agent Systems](https://arxiv.org/abs/2604.03295) | 2026 | Not specified in abstract | Multi-agent experience memory | LLMA-Mem 研究连续任务中的记忆拓扑、团队规模与成本权衡；仅凭摘要不能确认所有组件均无需训练。 |
 | [From RAG to Memory: Non-Parametric Continual Learning for Large Language Models](https://arxiv.org/abs/2502.14802) | 2025 | No — non-parametric memory | Passages / retrieval graph | HippoRAG 2 结合段落整合、图检索与在线模型调用；知识检索收益不能证明工具技能的持续习得。 |
 | [MemoryBank: Enhancing Large Language Models with Long-Term Memory](https://arxiv.org/abs/2305.10250) | 2023 | Memory updates; chatbot also fine-tuned | Conversation memory / user summaries | 结合检索与时间相关的记忆保持；须区分记忆机制与 SiliconFriend 微调，也要区分对话评测和终身任务学习。 |
+| [Memory-R1: Enhancing Large Language Model Agents to Manage and Utilize Memories via Reinforcement Learning](https://arxiv.org/abs/2508.19828) | 2025 | Yes — RL for both agents | Memory bank / manager and reader policies | Memory-R1 训练一个智能体决定增删改或保留记忆，另一个筛选证据作答。对话基准考察回忆与推理，不能衡量工具技能是否保留。 |
+| [Mem-α: Learning Memory Construction via Reinforcement Learning](https://arxiv.org/abs/2509.25911) | 2025 | Yes — RL for memory construction | Learned policy / core, episodic and semantic memory | Mem-α 让智能体分段读入信息，用后续问答准确率奖励记忆写入策略。这能检验存下的信息能否支持作答，不能直接检验操作流程能否迁移到新任务。 |
 
 <a id="skills"></a>
 
@@ -122,6 +126,8 @@ Awesome 徽章表示采用这一清单风格，不代表被官方总目录收录
 | [Do Self-Evolving Agents Forget? Capability Degradation and Preservation in Lifelong LLM Agent Adaptation](https://arxiv.org/abs/2605.09315) | 2026 | Varies by evolution channel | Workflows / skills / weights / memory | 研究工作流、技能、模型与记忆四类演化中的能力退化，提出 Capability-Preserving Evolution；应同时跟踪旧能力保持与新任务收益。 |
 | [Auditing Self-Evolution in Financial Agents: Capability Gains, Security Drift, and Execution-Interface Mismatch](https://arxiv.org/abs/2608.17684) | 2026 | N/A — security audit | Evolved skills / workflows / memories | 在模拟银行环境审计任务效用、注入暴露和未授权状态修改；结论依赖威胁模型及执行器兼容性，不能只看总成功率。 |
 | [Are Self-Evolving Agents Continual Learners?](https://arxiv.org/abs/2610.25858) | 2026 | No — frozen models | Prompts / memory / skills | 在四组持续变化的任务流上比较 ReasoningBank、GEPA 和 Meta-Harness。改写共享指令后，总分上升可能掩盖旧任务上的退步。 |
+| [How Memory Management Impacts LLM Agents: An Empirical Study of Experience-Following Behavior](https://arxiv.org/abs/2505.16067) | 2025 | Memory edits; one judge fine-tuned | Past executions / quality labels | 研究智能体何时会照搬误导性示例，并用后续任务结果评估存档轨迹。即使旧任务执行正确，也可能给相似的新请求提供错误示范。 |
+| [When Continual Learning Moves to Memory: A Study of Experience Reuse in LLM Agents](https://arxiv.org/abs/2604.27003) | 2026 | No — frozen backbone | Retrieval keys / trajectories or insights | 在 ALFWorld 和 BabyAI 中分别改变经验的表示与检索方式。上下文有限时，更细的索引可能有利于新任务，却让旧任务更难完成。 |
 
 <a id="related"></a>
 

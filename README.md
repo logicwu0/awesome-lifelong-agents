@@ -15,8 +15,8 @@ A curated reading map of lifelong LLM agents: experience, memory, skills, and ev
 ## About
 
 How agents retain, reuse and update capabilities across tasks and time—not a tutorial on building agents.
-Current selection: 39 papers, including surveys, benchmarks and explicitly labeled related methods.
-Latest batch source review: 2026-12-13 (earlier entries reviewed on 2026-10-18, 2026-10-24, 2026-10-25 and 2026-10-29). This is a manually maintained starting point, not an exhaustive survey.
+Current selection: 45 papers, including surveys, benchmarks and explicitly labeled related methods.
+Latest batch source review: 2026-12-18 (earlier entries reviewed on 2026-10-18, 2026-10-24, 2026-10-25, 2026-10-29 and 2026-12-13). This is a manually maintained starting point, not an exhaustive survey.
 We have not reproduced the reported experiments. The Awesome badge denotes list style, not endorsement or inclusion in the central Awesome directory.
 
 “Parameter updates” describes the method, not provider-side model version changes. No does not mean zero inference cost.
@@ -56,6 +56,8 @@ Years are first arXiv submission years, not conference years. Check each paper f
 | [Reflexion: Language Agents with Verbal Reinforcement Learning](https://arxiv.org/abs/2303.11366) | 2023 | No | Reflective text | Uses feedback and episodic reflections across trials; repeated attempts alone do not establish lifelong transfer. |
 | [CLIN: A Continually Learning Language Agent for Rapid Task Adaptation and Generalization](https://arxiv.org/abs/2310.10134) | 2023 | No | Causal textual memory | Updates causal memory after trials and tests transfer across ScienceWorld tasks and environments; findings are specific to the reported settings. |
 | [LifeMem: Enabling Lifelong Experience Reuse for LLM Agents](https://arxiv.org/abs/2609.12655) | 2026 | No — memory updates | Workflow clusters / textual skills | Clusters trajectories by workflow and extracts reusable skills for cross-environment retrieval; task order and trajectory-collection cost matter, and gains are not uniform across tasks. |
+| [Remember Me, Refine Me: A Dynamic Procedural Memory Framework for Experience-Driven Agent Evolution](https://arxiv.org/abs/2512.10696) | 2025 | No — memory updates | Procedures / reuse statistics | [ReMe](https://github.com/agentscope-ai/ReMe) extracts lessons from successes and failures, adapts them to new tasks and prunes frequently recalled lessons with low utility. Pruning depends on reliable outcome feedback. |
+| [REM: What to Store, When to Recall, What to Forget in Experience Memory for Coding Agents](https://arxiv.org/abs/2610.27377) | 2026 | No — context updates | Phase summaries / implementation records | REM starts with a summary and shows past edits once, after a validation failure. It removes the details from context, not storage; the test case is repository bug fixing. |
 
 <a id="memory"></a>
 
@@ -69,6 +71,8 @@ Years are first arXiv submission years, not conference years. Check each paper f
 | [Scaling Teams or Scaling Time? Memory Enabled Lifelong Learning in LLM Multi-Agent Systems](https://arxiv.org/abs/2604.03295) | 2026 | Not specified in abstract | Multi-agent experience memory | LLMA-Mem studies memory topologies and team-size/cost trade-offs across sequential tasks; the abstract does not establish whether every component is training-free. |
 | [From RAG to Memory: Non-Parametric Continual Learning for Large Language Models](https://arxiv.org/abs/2502.14802) | 2025 | No — non-parametric memory | Passages / retrieval graph | HippoRAG 2 combines passage integration, graph retrieval and online LLM use; knowledge-retrieval gains are not evidence of continual tool-skill acquisition. |
 | [MemoryBank: Enhancing Large Language Models with Long-Term Memory](https://arxiv.org/abs/2305.10250) | 2023 | Memory updates; chatbot also fine-tuned | Conversation memory / user summaries | Uses retrieval and time-sensitive memory retention; distinguish the memory mechanism from SiliconFriend fine-tuning, and conversation evaluation from lifelong task learning. |
+| [Memory-R1: Enhancing Large Language Model Agents to Manage and Utilize Memories via Reinforcement Learning](https://arxiv.org/abs/2508.19828) | 2025 | Yes — RL for both agents | Memory bank / manager and reader policies | Memory-R1 trains one agent to edit or leave memories unchanged and another to select evidence for answers. Its conversation benchmarks test recall and reasoning, not retention of tool skills. |
+| [Mem-α: Learning Memory Construction via Reinforcement Learning](https://arxiv.org/abs/2509.25911) | 2025 | Yes — RL for memory construction | Learned policy / core, episodic and semantic memory | Mem-α rewards the agent for answering questions after processing a sequence of inputs. The reward tests what it stored for later questions, not whether it can transfer a procedure to a new task. |
 
 <a id="skills"></a>
 
@@ -122,6 +126,8 @@ These entries cover risks of persistent state and degradation of prior capabilit
 | [Do Self-Evolving Agents Forget? Capability Degradation and Preservation in Lifelong LLM Agent Adaptation](https://arxiv.org/abs/2605.09315) | 2026 | Varies by evolution channel | Workflows / skills / weights / memory | Examines capability erosion across four evolution channels and proposes Capability-Preserving Evolution; track retained capabilities as well as adaptation gains. |
 | [Auditing Self-Evolution in Financial Agents: Capability Gains, Security Drift, and Execution-Interface Mismatch](https://arxiv.org/abs/2608.17684) | 2026 | N/A — security audit | Evolved skills / workflows / memories | Audits utility, injection exposure and unauthorized state changes in simulated banking; results depend on the threat model and executor compatibility, not just aggregate task success. |
 | [Are Self-Evolving Agents Continual Learners?](https://arxiv.org/abs/2610.25858) | 2026 | No — frozen models | Prompts / memory / skills | Compares ReasoningBank, GEPA and Meta-Harness on four shifting task streams. Aggregate gains can hide losses on earlier tasks after shared instructions change. |
+| [How Memory Management Impacts LLM Agents: An Empirical Study of Experience-Following Behavior](https://arxiv.org/abs/2505.16067) | 2025 | Memory edits; one judge fine-tuned | Past executions / quality labels | Studies when agents copy misleading examples and uses later task outcomes to assess stored runs. Even a correct execution can be a poor example for a similar request. |
+| [When Continual Learning Moves to Memory: A Study of Experience Reuse in LLM Agents](https://arxiv.org/abs/2604.27003) | 2026 | No — frozen backbone | Retrieval keys / trajectories or insights | Varies how agents store and retrieve experience in ALFWorld and BabyAI. With limited context, finer indexing can help new tasks while making older ones harder to solve. |
 
 <a id="related"></a>
 
