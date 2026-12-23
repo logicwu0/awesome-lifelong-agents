@@ -15,8 +15,8 @@ A curated reading map of lifelong LLM agents: experience, memory, skills, and ev
 ## About
 
 How agents retain, reuse and update capabilities across tasks and time—not a tutorial on building agents.
-Current selection: 45 papers, including surveys, benchmarks and explicitly labeled related methods.
-Latest batch source review: 2026-12-18 (earlier entries reviewed on 2026-10-18, 2026-10-24, 2026-10-25, 2026-10-29 and 2026-12-13). This is a manually maintained starting point, not an exhaustive survey.
+Current selection: 50 papers, including surveys, benchmarks and explicitly labeled related methods.
+Latest batch source review: 2026-12-23 (earlier entries reviewed on 2026-10-18, 2026-10-24, 2026-10-25, 2026-10-29, 2026-12-13 and 2026-12-18). This is a manually maintained starting point, not an exhaustive survey.
 We have not reproduced the reported experiments. The Awesome badge denotes list style, not endorsement or inclusion in the central Awesome directory.
 
 “Parameter updates” describes the method, not provider-side model version changes. No does not mean zero inference cost.
@@ -73,6 +73,8 @@ Years are first arXiv submission years, not conference years. Check each paper f
 | [MemoryBank: Enhancing Large Language Models with Long-Term Memory](https://arxiv.org/abs/2305.10250) | 2023 | Memory updates; chatbot also fine-tuned | Conversation memory / user summaries | Uses retrieval and time-sensitive memory retention; distinguish the memory mechanism from SiliconFriend fine-tuning, and conversation evaluation from lifelong task learning. |
 | [Memory-R1: Enhancing Large Language Model Agents to Manage and Utilize Memories via Reinforcement Learning](https://arxiv.org/abs/2508.19828) | 2025 | Yes — RL for both agents | Memory bank / manager and reader policies | Memory-R1 trains one agent to edit or leave memories unchanged and another to select evidence for answers. Its conversation benchmarks test recall and reasoning, not retention of tool skills. |
 | [Mem-α: Learning Memory Construction via Reinforcement Learning](https://arxiv.org/abs/2509.25911) | 2025 | Yes — RL for memory construction | Learned policy / core, episodic and semantic memory | Mem-α rewards the agent for answering questions after processing a sequence of inputs. The reward tests what it stored for later questions, not whether it can transfer a procedure to a new task. |
+| [T-MEM: Version-Aware Evidence Retrieval for Long-Term LLM Agent Memory](https://arxiv.org/abs/2612.34037) | 2026 | No — versioned memory | Fact versions / source events | T-MEM tracks whether new facts confirm, coexist with or replace old ones. Its conversation tests measure current-state recall, not whether agents can revise outdated skills. |
+| [RepeatMem: Scope-Aware Retrieval for Scope-Complete Queries in Long-Horizon Agent Memory](https://arxiv.org/abs/2612.34253) | 2026 | No — retrieval module | Key-to-session index | RepeatMem expands the search to sessions matching the query’s scope before merging results with the original retriever. Count the cost of indexing each new session as well as query time. |
 
 <a id="skills"></a>
 
@@ -85,6 +87,7 @@ Years are first arXiv submission years, not conference years. Check each paper f
 | [Learning from Research: Toward Lifelong Agent Harness Evolution](https://arxiv.org/abs/2609.40169) | 2026 | No — backbone fixed | Agent harness code | ScholarEvolve uses research literature to guide changes to tool-use, memory and execution software; evaluate search cost and held-out generalization, not only optimized-task scores. |
 | [Agent Workflow Memory](https://arxiv.org/abs/2409.07429) | 2024 | No — workflow memory updates | Reusable textual workflows | Abstracts action trajectories into routines for later web tasks; distinguish offline induction from online accumulation and account for errors in the success evaluator. |
 | [HarnessWeaver: Continual Self-Improvement through Task-Conditioned Harness Composition and Model Routing](https://arxiv.org/abs/2612.16328) | 2026 | No | Component pool / routing evidence | Selects an executor and components per task, then validates changes between rounds. Separate gains on first encounters from improvements on repeated tasks. |
+| [From Failures to Evolution: Behavioral Rubrics for Self-Evolving Agent Harnesses](https://arxiv.org/abs/2612.33053) | 2026 | No — backbone fixed | Behavioral rubrics / implementation history | RHE turns execution failures into behavioral requirements that can guide changes to prompts, tools or middleware. Check whether edits selected on familiar tasks transfer to held-out ones. |
 
 <a id="training"></a>
 
@@ -112,6 +115,8 @@ Years are first arXiv submission years, not conference years. Check each paper f
 | [Continual Learning Exam: Benchmarking Long-Horizon RSI and Experiential Learning in LLM Agents](https://arxiv.org/abs/2610.33956) | 2026 | N/A — evaluated models fixed | Five-level task ladders / persistent harness state | CLE evaluates sequential professional tasks with retained external state; distinguish cross-task reuse from feedback-assisted revision, and account for gated progression and automated grading. |
 | [DejaVuBench: Do Agents Learn from Experience over Ultra-Long Horizons?](https://arxiv.org/abs/2612.10884) | 2026 | N/A | Long task streams / repeated attempts | Contrasts transfer across related tasks with retries on the same task. External memory reduced exploration cost without consistently raising success rates across runs. |
 | [Δτ-Bench: Pushing Agents Toward a Moving Capability](https://arxiv.org/abs/2610.34238) | 2026 | N/A | Evolving tool ecosystem | Tests whether agents revise procedures when tools disappear or better alternatives emerge. The six simulated stages preserve task feasibility, unlike some real outages. |
+| [AgentForgetBench: A Benchmark for Deletion Granularity in Agent Memory](https://arxiv.org/abs/2612.33038) | 2026 | N/A | Deletion granularity / collateral loss | AgentForgetBench holds deletion proposals fixed and varies the unit removed: a fact, a message or a group. Measure both stale facts removed and valid facts lost; no unit wins everywhere. |
+| [QMemBench: Benchmarking Query-Conditioned Agent Memory for Personalized E-Commerce](https://arxiv.org/abs/2612.33267) | 2026 | N/A | Query-specific preference evidence | QMemBench checks whether recalled shopping preferences match both order history and the current request. It scores the memory supplied to the agent, not the quality of the final purchase decision. |
 
 <a id="safety"></a>
 

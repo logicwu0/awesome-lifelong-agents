@@ -15,7 +15,7 @@
 ## 关于本清单
 
 关注 Agent 如何在任务与时间之间保留、复用和更新能力，不是开发 Agent 的入门教程。
-当前收录 45 篇论文（含综述、基准和明确标记的相关方法），最近一批来源核查：2026-12-18（此前条目核查于 2026-10-18、2026-10-24、2026-10-25、2026-10-29、2026-12-13）。
+当前收录 50 篇论文（含综述、基准和明确标记的相关方法），最近一批来源核查：2026-12-23（此前条目核查于 2026-10-18、2026-10-24、2026-10-25、2026-10-29、2026-12-13、2026-12-18）。
 这是人工维护的精选起点，不宣称全面覆盖，也没有复现这些论文的实验结果。
 Awesome 徽章表示采用这一清单风格，不代表被官方总目录收录或背书。
 
@@ -73,6 +73,8 @@ Awesome 徽章表示采用这一清单风格，不代表被官方总目录收录
 | [MemoryBank: Enhancing Large Language Models with Long-Term Memory](https://arxiv.org/abs/2305.10250) | 2023 | Memory updates; chatbot also fine-tuned | Conversation memory / user summaries | 结合检索与时间相关的记忆保持；须区分记忆机制与 SiliconFriend 微调，也要区分对话评测和终身任务学习。 |
 | [Memory-R1: Enhancing Large Language Model Agents to Manage and Utilize Memories via Reinforcement Learning](https://arxiv.org/abs/2508.19828) | 2025 | Yes — RL for both agents | Memory bank / manager and reader policies | Memory-R1 训练一个智能体决定增删改或保留记忆，另一个筛选证据作答。对话基准考察回忆与推理，不能衡量工具技能是否保留。 |
 | [Mem-α: Learning Memory Construction via Reinforcement Learning](https://arxiv.org/abs/2509.25911) | 2025 | Yes — RL for memory construction | Learned policy / core, episodic and semantic memory | Mem-α 让智能体分段读入信息，用后续问答准确率奖励记忆写入策略。这能检验存下的信息能否支持作答，不能直接检验操作流程能否迁移到新任务。 |
+| [T-MEM: Version-Aware Evidence Retrieval for Long-Term LLM Agent Memory](https://arxiv.org/abs/2612.34037) | 2026 | No — versioned memory | Fact versions / source events | T-MEM 记录新事实是确认、补充还是替代旧事实。对话实验考察能否还原当前状态，不检验智能体能否修订过时技能。 |
+| [RepeatMem: Scope-Aware Retrieval for Scope-Complete Queries in Long-Horizon Agent Memory](https://arxiv.org/abs/2612.34253) | 2026 | No — retrieval module | Key-to-session index | RepeatMem 按查询条件找出可能遗漏的会话，再与原检索结果合并。比较成本时，除了查询耗时，还要计入为新会话建索引的开销。 |
 
 <a id="skills"></a>
 
@@ -85,6 +87,7 @@ Awesome 徽章表示采用这一清单风格，不代表被官方总目录收录
 | [Learning from Research: Toward Lifelong Agent Harness Evolution](https://arxiv.org/abs/2609.40169) | 2026 | No — backbone fixed | Agent harness code | ScholarEvolve 利用研究文献指导工具调用、记忆与执行代码演化；需评估搜索成本和留出任务泛化，不能只看优化任务分数。 |
 | [Agent Workflow Memory](https://arxiv.org/abs/2409.07429) | 2024 | No — workflow memory updates | Reusable textual workflows | 从行动轨迹抽象出可复用流程，指导后续网页任务；须区分离线归纳与在线积累，并考虑成功判定器的错误。 |
 | [HarnessWeaver: Continual Self-Improvement through Task-Conditioned Harness Composition and Model Routing](https://arxiv.org/abs/2612.16328) | 2026 | No | Component pool / routing evidence | 按任务选择执行模型和组件，每轮结束后通过执行验证决定是否保留改动。应分开看首次遇到新任务和重复练习的收益。 |
+| [From Failures to Evolution: Behavioral Rubrics for Self-Evolving Agent Harnesses](https://arxiv.org/abs/2612.33053) | 2026 | No — backbone fixed | Behavioral rubrics / implementation history | RHE 从失败轨迹中提炼行为要求，再据此修改提示词、工具或中间件。要单独检验在熟悉任务上选出的改动能否迁移到留出任务。 |
 
 <a id="training"></a>
 
@@ -112,6 +115,8 @@ Awesome 徽章表示采用这一清单风格，不代表被官方总目录收录
 | [Continual Learning Exam: Benchmarking Long-Horizon RSI and Experiential Learning in LLM Agents](https://arxiv.org/abs/2610.33956) | 2026 | N/A — evaluated models fixed | Five-level task ladders / persistent harness state | CLE 在连续职业任务中评估外部状态积累；须区分跨任务复用与反馈辅助重试，并考虑通关解锁机制及自动评分的影响。 |
 | [DejaVuBench: Do Agents Learn from Experience over Ultra-Long Horizons?](https://arxiv.org/abs/2612.10884) | 2026 | N/A | Long task streams / repeated attempts | 对比相关任务间的经验迁移和同一任务上的多次尝试。实验中，外部记忆降低了探索成本，却未能稳定提高成功率。 |
 | [Δτ-Bench: Pushing Agents Toward a Moving Capability](https://arxiv.org/abs/2610.34238) | 2026 | N/A | Evolving tool ecosystem | 测试工具下线或出现更高效替代方案后，智能体能否更新操作流程。六个模拟阶段都保留了完成任务的路径，未覆盖工具故障导致任务无解的情况。 |
+| [AgentForgetBench: A Benchmark for Deletion Granularity in Agent Memory](https://arxiv.org/abs/2612.33038) | 2026 | N/A | Deletion granularity / collateral loss | AgentForgetBench 固定删除建议，比较按事实、消息或整组删除的效果。既统计清除了多少过时事实，也统计误删了多少有效事实；没有一种粒度处处占优。 |
+| [QMemBench: Benchmarking Query-Conditioned Agent Memory for Personalized E-Commerce](https://arxiv.org/abs/2612.33267) | 2026 | N/A | Query-specific preference evidence | QMemBench 检查召回的购物偏好是否既有历史订单支持，又与当前请求相关。它直接评估提供给智能体的记忆，不给最终购买决策打分。 |
 
 <a id="safety"></a>
 
