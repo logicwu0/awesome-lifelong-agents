@@ -75,6 +75,7 @@ Awesome 徽章表示采用这一清单风格，不代表被官方总目录收录
 | [Mem-α: Learning Memory Construction via Reinforcement Learning](https://arxiv.org/abs/2509.25911) | 2025 | Yes — RL for memory construction | Learned policy / core, episodic and semantic memory | Mem-α 让智能体分段读入信息，用后续问答准确率奖励记忆写入策略。这能检验存下的信息能否支持作答，不能直接检验操作流程能否迁移到新任务。 |
 | [T-MEM: Version-Aware Evidence Retrieval for Long-Term LLM Agent Memory](https://arxiv.org/abs/2612.34037) | 2026 | No — versioned memory | Fact versions / source events | T-MEM 记录新事实是确认、补充还是替代旧事实。对话实验考察能否还原当前状态，不检验智能体能否修订过时技能。 |
 | [RepeatMem: Scope-Aware Retrieval for Scope-Complete Queries in Long-Horizon Agent Memory](https://arxiv.org/abs/2612.34253) | 2026 | No — retrieval module | Key-to-session index | RepeatMem 按查询条件找出可能遗漏的会话，再与原检索结果合并。比较成本时，除了查询耗时，还要计入为新会话建索引的开销。 |
+| [Who Remembers What? Multi-Granularity Memory Extraction for Multi-User, Multi-Agent Interaction](https://arxiv.org/abs/2611.10439) | 2026 | No — memory updates | Lessons scoped to user-agent pair, user, agent or global | MixUA 从相互独立的用户与智能体轨迹中提炼经验，并按对谁有用、会透露什么来决定谁可以复用。主要结果基于五个用户和七个智能体，用户更多时作用域划分是否仍然可靠需要另行检验。 |
 
 <a id="skills"></a>
 
